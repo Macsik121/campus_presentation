@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMPUS - Samsung Innovation Campus Presentation</title>
+    <style>
+        /* Samsung-inspired design system */
+        :root {
+            --samsung-blue: #1428A0;
+            --samsung-dark-blue: #0D1B6B;
+            --samsung-light-blue: #E8EBFF;
+            --white: #FFFFFF;
+            --gray-100: #F5F5F5;
+            --gray-900: #1A1A1A;
+            --success: #00C853;
+            --warning: #FFD600;
+            --error: #61008a;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #0F0F0F;
+                --bg-secondary: #1A1A1A;
+                --text-primary: #FFFFFF;
+                --text-secondary: #B0B0B0;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-900);
+            background-color: var(--white);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark-theme {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .reveal {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--white);
+            color: var(--gray-900);
+        }
+
+        body.dark-theme .reveal {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .slides {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 80px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-height: 0;
+            word-wrap: break-word;
+        }
+
+        .slide h1, .slide h2, .slide h3 {
+            color: var(--samsung-blue);
+            margin-bottom: 0.5em;
+            line-height: 1.2;
+        }
+
+        body.dark-theme .slide h1,
+        body.dark-theme .slide h2,
+        body.dark-theme .slide h3 {
+            color: var(--samsung-light-blue);
+        }
+
+        .slide p {
+            margin-bottom: 1em;
+            line-height: 1.6;
+        }
+
+        .slide ul, .slide ol {
+            margin-bottom: 1em;
+            padding-left: 2em;
+        }
+
+        .slide li {
+            margin-bottom: 0.5em;
+        }
+
+        .slide table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1em;
+        }
+
+        .slide th, .slide td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .slide th {
+            background-color: var(--samsung-light-blue);
+        }
+
+        body.dark-theme .slide th {
+            background-color: var(--bg-secondary);
+        }
+
+        .slide pre {
+            background-color: var(--gray-100);
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 1em;
+        }
+
+        body.dark-theme .slide pre {
+            background-color: var(--bg-secondary);
+        }
+
+        .slide code {
+            background-color: var(--gray-100);
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+
+        body.dark-theme .slide code {
+            background-color: var(--bg-secondary);
+        }
+
+        .mermaid {
+            text-align: center;
+            margin: 1em 0;
+        }
+
+        .speaker-notes {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+            display: none;
+            z-index: 100;
+        }
+
+        body.dark-theme .speaker-notes {
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .controls button {
+            background-color: var(--samsung-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .controls button:hover {
+            background-color: var(--samsung-dark-blue);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--samsung-blue);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--samsung-dark-blue);
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 14px;
+            z-index: 100;
+        }
+
+        body.dark-theme .slide-number {
+            background-color: rgba(255, 255, 255, 0.5);
+            color: var(--gray-900);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: var(--samsung-light-blue);
+            width: 0%;
+            z-index: 100;
+        }
+
+        body.dark-theme .progress-bar {
+            background-color: var(--bg-secondary);
+        }
+
+        .fragment {
+            opacity: 0.6;
+            transition: opacity 0.5s;
+        }
+
+        .fragment.visible {
+            opacity: 1;
+        }
+
+        .fragment.current-visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"></div>
+    <button class="theme-toggle" id="themeToggle">Тема</button>
+    <div class="speaker-notes" id="speakerNotes">
+        <strong>Примечания докладчика:</strong> <span id="notesContent"></span>
+    </div>
+    <div class="slide-number" id="slideNumber">1/18</div>
+    <div class="controls">
+        <button id="prevSlide">← Пред.</button>
+        <button id="nextSlide">След. →</button>
+        <button id="toggleNotes">Примечания N</button>
+    </div>
+
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Title Slide -->
+            <div class="slide">
+                <h1>CAMPUS</h1>
+                <h2>Comprehensive Administration and Management Platform for Unified Supervision</h2>
+                <p><strong>Система управления педагогическими отрядами для детских лагерей</strong></p>
+                <div style="margin-top: 2em;">
+                    <p>Программа: Samsung Innovation Campus "Technology of Mobile Development"</p>
+                    <p>Команда: [Название команды]</p>
+                    <p>Дата: 2026</p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Problem Statement -->
+            <div class="slide">
+                <h2>Проблематика и мотивация</h2>
+                <ul>
+                    <li class="fragment">Ручное управление отрядами и детьми в лагерях — трудоёмко и ошибочно</li>
+                    <li class="fragment">Необходимость отслеживания посещаемости, уведомлений, геолокации в реальном времени</li>
+                    <li class="fragment">Ролевая модель: вожатые, старшие вожатые, директора — разные права доступа</li>
+                    <li class="fragment">Реальная польза: безопасность, порядок, эффективность работы смены</li>
+                </ul>
+            </div>
+
+            <!-- Slide 3: Solution Overview -->
+            <div class="slide">
+                <h2>Обзор решения</h2>
+                <ul>
+                    <li class="fragment">Full-stack мобильное приложение: REST API + Нативный Android-клиент</li>
+                    <li class="fragment">5 основных экранов: Отряд, Журнал, Уведомления, Карта, Профиль</li>
+                    <li class="fragment">3 роли пользователей с прогрессивными правами доступа</li>
+                    <li class="fragment">Offline-first UX с кэшированием в SharedPreferences</li>
+                </ul>
+            </div>
+
+            <!-- Slide 4: System Architecture (C4 Context) -->
+            <div class="slide">
+                <h2>Архитектура системы (C4 Level 1)</h2>
+                <div class="mermaid">
+
+<iframe src="https://mermaid.live/embed?theme=dark&look=classic&mode=dark#pako:eNqVVF1PE0EU_SuT4UXjVqo1aFZCUigPKJhqITHuGjN0h3Zlu7uZ2SKGkgAmxgRioyHRF6PGB1-rsVI--xfu_CPv7HZLgZrA9mG-zj3nzrl3ukbLgcOpSSuChVUyX7CF7RP8ZH0x2cqXo0BIC77CCRyqHdjD8Te01Ba04RA6z9MA_U0FdV9yLxAWfETYXw1T27A_vihGJ8ZljXneBPyArtqAFpIcqia01RaBE4Rt4OIPBh2NjybAM8wl7rua9jvqthD7DjqwT5DjCirHOGzCQe8eB8hwBJ1B8ZbeGCpfcAXXPliwCx3kbcMBJnKiNs5ofkGGX0j-PuaKNfeghVmibLsnBl08wMTUWyRqDhXkvqOnFyoxlZ8rLpTQA4zcjP0_QvZk90y2ed8RgetYvZHkw3AwzwdshZEb5OncrEHmWMSFyzxS4NKt-CQ39Pr54oz1ZLo0ryeDTI-wd26-lEg2vRoKLvWsGMioInjp8exwJyeta6eQ6-fOXkR8NbLgm-4t1dQeoWPH-GupJoEPsEvUJllYmCmQ4sP_-dVvQpLJTDTgM5rfTXtXvdFlaaQOpSFJd10en7bD5SPSUugANFH3xHbylNR2Q9vaB-JhzPozrvAxOtAehU_YT9247DsNtKmfxyRiM6lvgyaUPSZlgS8RFj9fsuR6njmSzd65O5YzZCSCZW6O5HLpPPPKdaKqeTtcvX-BQb6WEa_1GMZuZbP32BUYTsthJC4bffOS1M7Be0YZ6IOB10vEYww18E_KdagZiTo3aI2LGtNLumbTqMpr3KamTR0mlm1q2NQLguV4J-Z1yzZdR4aQ-c-CoJaSiKBeqVJziXkSV_XQwedQcBm-tx5k_R84hDiJ" width="100%" height="480" style="border:0" loading="lazy" title="Mermaid diagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+            </div>
+            <div style="font-size: 0.9em; margin-top: 1em; text-align: center;">
+                Контекстная диаграмма — взаимодействие пользователей с системой CAMPUS
+            </div>
+            </div>
+
+            <!-- Slide 5: Technology Stack -->
+            <div class="slide">
+                <h2>Технологический стек</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Слой</th>
+                            <th>Технологии</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Frontend</strong><br/>(Android)</td>
+                            <td>Java 17, Android SDK 34, XML Layouts, Material Components 1.12, Retrofit 2, OkHttp 4, Gson, CircleImageView 3.1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend (API)</strong></td>
+                            <td>Node.js, Express.js, PostgreSQL, JWT (jsonwebtoken), bcrypt, Swagger/OpenAPI 2.0, ESLint</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Архитектура</strong></td>
+                            <td>RESTful API, Repository Pattern (Android), MVVM-ish, Generated API Client из OpenAPI</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Безопасность</strong></td>
+                            <td>JWT stateless auth, bcrypt хеширование паролей, Role-based middleware, Валидация ввода</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Инструменты</strong></td>
+                            <td>Git, Postman, OpenAPI Generator 7.10, Android Studio</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Slide 6: API Design -->
+            <div class="slide">
+                <h2>API Design — RESTful Architecture</h2>
+                <ul>
+                    <li class="fragment"><strong>Base Path:</strong> /api/v1</li>
+                    <li class="fragment"><strong>6 доменных роутеров:</strong></li>
+                    <ul>
+                        <li class="fragment">/auth — Авторизация и регистрация</li>
+                        <li class="fragment">/squads — Управление отрядами (только senior+)</li>
+                        <li class="fragment">/children — CRUD детей + система тегов</li>
+                        <li class="fragment">/notifications — Система уведомлений</li>
+                        <li class="fragment">/events — Журнал мероприятий и посещаемость</li>
+                        <li class="fragment">/users — Профиль и назначение на отряды</li>
+                    </ul>
+                    <li class="fragment"><strong>Цепочка middleware:</strong> authMiddleware → logger.middleware → verifySeniorCounselourRights (где нужно)</li>
+                    <li class="fragment"><strong>OpenAPI 2.0 Spec:</strong> 972 строки, встроенная бизнес-логика, 50+ эндпоинтов</li>
+                </ul>
+            </div>
+
+            <!-- Slide 7: Database Design -->
+            <div class="slide">
+                <h2>Дизайн БД (ER Diagram из uml_entities.sql)</h2>
+                <div class="mermaid">
+
+<iframe src="https://mermaid.live/embed?theme=dark&look=classic&mode=dark#pako:eNq1Vd2OojAUfpWm18wLeIeCO2QVXcXJ7oaEdOgRGkvLljLGOL77FvAHxHU12eWKfu1pv59T2ONYUsADDMphJFEkC1UokHlWS3exRJ-fLy9y3wwiz4-W31a2s0QDFGJSFCwRQJGWIe5W7U_DGlp5DmIUzb-20Td7MXq1F2hdcu6TDG7NQUYYR6tOXeB-D1Buzt5KRW8V5akU4JfZO6heHfkgmnRg119NkZIcjKBYlqIALktloQIEkypqQ5QpiLVUF7GH08vRlTtmpaS41B3xJ1zSTHPoyaFQxIrlmknxF0qjV2_iLFy_5hJLoQkTLULn6Qco1WjxqyTUo2j8dKYkuQnnRIHQ4zuFzYp5lW7PCCE1FD0LzqraJkSB_aWJRJMkMd27ZTq9cqJZ86gXccp434u6scwRwS6vemtLlGAisRDhoLSFUiBcp6bPcql0K4mzJFPqibXsiXLfXD8452oHges7tj9yG0mKxJvWbsfF_ybVh3uwnvOm7jKwp3NTlsFYyezPs0FfZUvXo-Thw7RHj_ydhIaz2cS1fcSKuQJz33WPhT8LvLE3sgNv5p8t74DRwrWdaPgjar57VQYKCEXvu0sI3V3-x6XvWlpJsfti7FFFIJrMnmltUhZAh7sr52oeXCa3z4-NAxroFQVs4UQxigdalWDhDJT5uJsh3pu2TcHceTwIMSVqE2IrxFzKTY3EvPrPxCE-mB1yIn5KmZ02UbJMUjxYE16YUZlTc-7xL9YsOfwGDXEAmA" width="100%" height="480" style="border:0" loading="lazy" title="Mermaid diagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+                </div>
+                <div style="font-size: 0.9em; margin-top: 1em; text-align: center;">
+                    ER диаграмма базы данных CAMPUS
+                </div>
+            </div>
+
+            <!-- Slide 8: Authentication Flow -->
+            <div class="slide">
+                <h2>Поток аутентификации и авторизации</h2>
+                <div class="mermaid">
+
+<iframe src="https://mermaid.live/embed?theme=dark&look=classic&mode=dark#pako:eNqdVMFu00AQ_ZXRXpoit2kREpIFRUljIFBoSAKVkCW02JNkqeM1601KiSzRokogKnrkiPiDqKKiomr5hfUfMXbqUErUA76s137zdt57Y4-YJ31kNovx9QBDD2uCdxXvu8oNga6IKy08EfFQw2ogkBYeQyX0lRQ-VKJoFrDSqGeoptNqZ_ezILVqhmjIWHcVtp6sZZgCNzlnYWWFam1orBNLmQ90rxzIrghhhH0uAovo4nhLKj8p6ghORbWqDS1nzVltwzW421x_BIMYVQwb952mA3nt7TtFSa26UJxjvpix-WWO0510H-jmzJyk--YHrYdmnO6aI9ofQCndM0fphwwwTt_loIP5vxvI2V56ajvSi57sk2osFb1a0ONxb1rAAw3PeEBOegp9Ei14EBcvLzG-2tKLseiGpVGmp05USgaYWPBgo_2i5aw2nbZF3ryJhMK4Htowd9OfS-YvsxHdxF8bri8twfpDGGm5iWFyEThNoICab-Ys3SPBY3NKFu2SRWTJmflJtpyCOYRWj2T6DYUdVNkYTVVgECPUw2Gm8opebiwtw9MwS1kq8RanUAz9i6PxWGoEOUR13qI1ie4rdbdjTqiZ7-n79HP60RybI6DwKNEsJcr00-zpuudkwxWJ8nC5nM9JOVKyIwJ03bBy3g3XQpKfVSSJCm7ldq3MyDxLiFoTne1SjrkYzYzIc8y_YV89v8L_M7xXRHouIpmVQtnJZ-Q_02AW6yrhM1urAVqsj4q-KNqykct0D_voMttlPlebLrNcFki5mT_xAvoEhOeyhBjoF_Bcyn5BouSg22N2h4afdoPI57r4D00gyW9RG6pf" width="100%" height="480" style="border:0" loading="lazy" title="Mermaid diagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+
+                </div>
+                <div style="font-size: 0.9em; margin-top: 1em; text-align: center;">
+                    Последовательность аутентификации JWT токена
+                </div>
+            </div>
+
+            <!-- Slide 9: Role-Based Access Control -->
+            <div class="slide">
+                <h2>Ролевая модель доступа (RBAC)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Функция</th>
+                            <th>Вожатый (counselour)</th>
+                            <th>Старший вожатый (senior_counselour)</th>
+                            <th>Директор (director)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Просмотр своих детей в отряде</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Редактирование заметок о ребёнке</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Отметка посещаемости</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Просмотр уведомлений</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Редактирование своего профиля</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Создание отрядов</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Добавление/удаление детей</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Создание мероприятий</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Создание уведомлений</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Логи действий</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Заявки вожатых</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Статистика (панель)</td>
+                            <td>❌</td>
+                            <td>❌</td>
+                            <td>🔄 (планируется)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Slide 10: Android Architecture -->
+            <div class="slide">
+                <h2>Архитектура Android — Fragment → Repository → ApiProvider → Generated Client</h2>
+                <div class="mermaid">
+
+<iframe src="https://mermaid.live/embed?theme=dark&look=classic&mode=dark#pako:eNqFlMFq20AQhl9l2bND6NWHQIjbYkhDsONLpRKm0thaLGnV1SolhEDItdc-QA99gEIp9SFNX2H9Cn2SrNZaedeSqC6eGX8zO_pnR3c04jHSMV0JKBJyNQlFmBP9lNXHXWgxvT6HWxTBYkqMQf49fCXq-_ZB_VA_1ZP6pf5sH7dfPtjM-pl_qiB-I2CVYS4Dz-ty53zlo07Aoy-4ZEsWgWQ8bzP6gl7WpeBLlmKbcOB77DsoWs6xWwbzuDY7Ik14BixvhNo5rljftEh_1bP6rTbbR_WspduoTVeIGRY8aK2SSS5uPWpRojCQNXoYo4eBXGUG4EYLgzt2D2kHs--xcQ7YQYVAgtVHmzt1vBNOC6ZbuGGxRhzbY95ijgIkxqeX06B1yAxl3bwkZynrjh-XKDCPsAzmCQiMnQg5gyjB_zZ_gfIzF-ug-fXqz17Pr67rdmqDaIMcQ8GOb14NVfW2gRwdneyHP4zYgXuEsyf7Os1YLNi3HgZu74klD_bCQM6d6LxCHTSQMywL2HaH_m8PHwKcg4cQ9237GMs5YYO5d2iIca6IRdw0w9jB05H-eLKYjqWocEQzFHr9tUvvQioTzDCk45DGINYhHYU05XxtIlEKZcmikN7rCgXk7znPbBHBq1VCx0tIS-1VRawPnjDQt7FB7l8A54QCpA" width="100%" height="480" style="border:0" loading="lazy" title="Mermaid diagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+
+                </div>
+                <div style="font-size: 0.9em; margin-top: 1em; text-align: center;">
+                    Чистое разделение слоев для тестируемости и поддержки
+                </div>
+            </div>
+
+            <!-- Slide 11: Squad Management -->
+            <div class="slide">
+                <h2>Ключевая фича — Управление отрядом и детьми (Отряд)</h2>
+                <p><strong>Реализовано:</strong> ✅ Полный CRUD для детей, поиск, редактирование заметок, отображение тегов</p>
+                <ul>
+                    <li class="fragment"><strong>SquadFragment:</strong> RecyclerView с фильтром поиска, карточки детей (ФИО, возраст, контакты родителей, теги, заметки)</li>
+                    <li class="fragment"><strong>Диалог редактирования заметок:</strong> DataEditWaitButton (активен только при наличии изменений)</li>
+                    <li class="fragment"><strong>Кэширование:</strong> SharedPreferences хранит squadId, squadTitle, список детей для офлайн-доступа</li>
+                    <li class="fragment"><strong>API Эндпоинты:</strong></li>
+                    <ul>
+                        <li class="fragment">GET /users/squad → проверка назначения на отряд</li>
+                        <li class="fragment">GET /squads/{squadId}/children → получение детей с тегами</li>
+                        <li class="fragment">PUT /children/{id} → обновление только заметок</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <!-- Slide 12: Journal and Attendance -->
+            <div class="slide">
+                <h2>Ключевая фича — Журнал и посещаемость (Журнал)</h2>
+                <p><strong>Реализовано:</strong> ✅ Календарная фильтрация событий, отметка посещаемости, синхронизация в реальном времени</p>
+                <ul>
+                    <li class="fragment"><strong>SquadLogFragment:</strong> Два RecyclerView (дети + события), MaterialAutoCompleteTextView выбор даты (±30 дней)</li>
+                    <li class="fragment"><strong>Логика фильтра дат:</strong></li>
+                    <ul>
+                        <li class="fragment">Будущая дата: события между [сегодня, выбранная]</li>
+                        <li class="fragment">Прошлая дата: события между [выбранная, сегодня]</li>
+                        <li class="fragment">Полное вхождение: event.timeFrom > left AND event.timeTo < right</li>
+                    </ul>
+                    <li class="fragment"><strong>Поток посещаемости:</strong> Выбор события → загрузка посещаемости → переключение чекбоксов → POST /attendance → оптимистичное обновление UI с откатом при ошибке</li>
+                    <li class="fragment"><strong>API Эндпоинты:</strong></li>
+                    <ul>
+                        <li class="fragment">GET /events?limit=10 + фильтр по дате</li>
+                        <li class="fragment">GET /attendance?eventId={uuid}</li>
+                        <li class="fragment">POST /attendance {eventId, childId, isPresent}</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <!-- Slide 13: Notifications System -->
+            <div class="slide">
+                <h2>Ключевая фича — Система уведомлений (Уведомления)</h2>
+                <p><strong>Реализовано:</strong> ✅ Список со статусами прочитано/непрочитано, индивидуальное и массовое "прочитано", иконки типов</p>
+                <ul>
+                    <li class="fragment"><strong>NotificationFragment:</strong> RecyclerView с иконками типов (метка карты, колокольчик, восклицание), относительное время</li>
+                    <li class="fragment"><strong>Отображение времени:</strong> <1мин → секунды, <1ч → минуты, <1дня → часы, <30дней → дни, ≥30дней → дд.ММ.гггг</li>
+                    <li class="fragment"><strong>UI States:</strong> Непрочитано = синий фон + левая граница, Прочитано = белый</li>
+                    <li class="fragment"><strong>API Эндпоинты:</strong></li>
+                    <ul>
+                        <li class="fragment">GET /notifications?limit=20</li>
+                        <li class="fragment">POST /notifications/read-notif {notifId}</li>
+                        <li class="fragment">POST /notifications/read-all</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <!-- Slide 14: Profile Management -->
+            <div class="slide">
+                <h2>Ключевая фича — Управление профилем (Профиль)</h2>
+                <p><strong>Реализовано:</strong> ✅ Редактируемые поля с валидацией, форматирование телефона, выход</p>
+                <ul>
+                    <li class="fragment"><strong>ProfileFragment:</strong> CircleImageView аватар, отображение роли (маппинг из enum), название отряда из кэша</li>
+                    <li class="fragment"><strong>Валидация:</strong></li>
+                    <ul>
+                        <li class="fragment">Email: regex Patterns.EMAIL_ADDRESS</li>
+                        <li class="fragment">Телефон: Кастомный PhoneTextWatcher с маской +7 (xxx) xxx-xx-xx</li>
+                        <li class="fragment">Имя: Обязательное, непустое</li>
+                    </ul>
+                    <li class="fragment"><strong>DataEditWaitButton:</strong> Неактивен до появления валидных изменений</li>
+                    <li class="fragment"><strong>API Эндпоинты:</strong></li>
+                    <ul>
+                        <li class="fragment">GET /users/profile</li>
+                        <li class="fragment">PUT /users/profile {fullName, email, phoneNumber}</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <!-- Slide 15: Map and Future Features -->
+            <div class="slide">
+                <h2>Карта и будущие фичи (Карта)</h2>
+                <p><strong>Статус:</strong> 🔄 Планируется / В разработке</p>
+                <ul>
+                    <li class="fragment"><strong>Требования:</strong> Отслеживание геолокации детей в реальном времени через WebSocket (socket.io)</li>
+                    <li class="fragment"><strong>Текущее:</strong> MapFragment — базовая структура-заглушка</li>
+                    <li class="fragment"><strong>Точки интеграции WebSocket (проектированы, не реализованы):</strong></li>
+                    <ul>
+                        <li class="fragment">Уведомления: Push в реальном времени при действиях senior/director</li>
+                        <li class="fragment">Карта: Живые обновления координат (lat/long) по интервалу или при изменении</li>
+                        <li class="fragment">Чат: Групповые сообщения (MVP: одна комната, Full: каналы по отрядам)</li>
+                    </ul>
+                    <li class="fragment"><strong>Архитектура готова:</strong> Паттерн интерцептора ApiProvider поддерживает WebSocket upgrade</li>
+                </ul>
+            </div>
+
+            <!-- Slide 16: Code Quality and Developer Experience -->
+            <div class="slide">
+                <h2>Качество кода и Developer Experience</h2>
+                <ul>
+                    <li class="fragment"><strong>Repository Pattern (Android):</strong> Чистое разделение, тестируемость, единственная ответственность</li>
+                    <li class="fragment"><strong>Generated API Client:</strong> Типобезопасная сеть из OpenAPI spec (OpenAPI Generator 7.10)</li>
+                    <li class="fragment"><strong>Обработка ошибок:</strong> Паттерн DataCallback, try/catch в фоновых потоках, понятные тосты</li>
+                    <li class="fragment"><strong>Состояния загрузки:</strong> ProgressBar + overlay, отключение RecyclerView во время запросов</li>
+                    <li class="fragment"><strong>Валидация ввода:</strong> И клиентская (TextWatcher), и серверная (validation middleware)</li>
+                    <li class="fragment"><strong>Логирование:</strong> Серверные actionLogs для всех CUD операций (цепочка middleware)</li>
+                    <li class="fragment"><strong>Организация кода:</strong> Модульные роутеры, общий middleware, утилиты</li>
+                </ul>
+            </div>
+
+            <!-- Slide 17: Implemented Features vs Requirements -->
+            <div class="slide">
+                <h2>Реализованные возможности и разрывы с требованиями</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Требование / Возможность</th>
+                            <th>Статус</th>
+                            <th>Примечания</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>✅ Авторизация (Login/Register/Logout)</td>
+                            <td>✅ Реализовано</td>
+                            <td>JWT токены, bcrypt, SharedPreferences, валидация форм</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Управление отрядом (просмотр, поиск, заметки)</td>
+                            <td>✅ Реализовано</td>
+                            <td>RecyclerView, кэширование, DataEditWaitButton, теги детей</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Журнал мероприятий и посещаемость</td>
+                            <td>✅ Реализовано</td>
+                            <td>Календарь ±30 дней, фильтрация по дате, отметка присутствия</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Уведомления (список, чтение, прочитать всё)</td>
+                            <td>✅ Реализовано</td>
+                            <td>Иконки типов, относительное время, массовая отметка</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Профиль (просмотр, редактирование, валидация)</td>
+                            <td>✅ Реализовано</td>
+                            <td>Email/Phone валидация, маска телефона, смена пароля (stub)</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Ролевая модель (3 роли)</td>
+                            <td>✅ Реализовано</td>
+                            <td>counselour, senior_counselour, director в БД и middleware</td>
+                        </tr>
+                        <tr>
+                            <td>✅ OpenAPI 2.0 спецификация</td>
+                            <td>✅ Реализовано</td>
+                            <td>972 строки, встроенная бизнес-логика, генерация клиента</td>
+                        </tr>
+                        <tr>
+                            <td>✅ Middleware цепочка (auth + logging + rights)</td>
+                            <td>✅ Реализовано</td>
+                            <td>Раздельное логирование для CUD, проверка прав senior+</td>
+                        </tr>
+                        <tr>
+                            <td>❌ Repository Pattern на API</td>
+                            <td>❌ Не реализовано</td>
+                            <td>Прямые pool.query в роутерах; планируется для масштабируемости</td>
+                        </tr>
+                        <tr>
+                            <td>❌ Экраны старшего вожатого</td>
+                            <td>❌ Не реализовано</td>
+                            <td>Создание отрядов, логи действий, заявки вожатых — UI отсутствует</td>
+                        </tr>
+                        <tr>
+                            <td>❌ Экраны директора</td>
+                            <td>❌ Не реализовано</td>
+                            <td>Панель статистики — запланирована</td>
+                        </tr>
+                        <tr>
+                            <td>❌ WebSocket интеграция</td>
+                            <td>❌ Не реализовано</td>
+                            <td>Проектировано для уведомлений, карты, чата</td>
+                        </tr>
+                        <tr>
+                            <td>🔄 Экран Карты</td>
+                            <td>🔄 Заглушка</td>
+                            <td>Базовая структура фрагмента существует</td>
+                        </tr>
+                        <tr>
+                            <td>🔄 Смена пароля</td>
+                            <td>🔄 Stub</td>
+                            <td>UI кнопка есть, бэкенд эндпоинт отсутствует</td>
+                        </tr>
+                        <tr>
+                            <td>❌ Push-уведомления (FCM)</td>
+                            <td>❌ Не реализовано</td>
+                            <td>Планируется интеграция</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Slide 18: Conclusions and Roadmap -->
+            <div class="slide">
+                <h2>Выводы и план развития</h2>
+                <h3>Ключевые технические решения:</h3>
+                <ul>
+                    <li class="fragment">Паттерн hide/show фрагментов сохраняет состояние (вместо replace)</li>
+                    <li class="fragment">SharedPreferences кэширование даёт offline-first UX</li>
+                    <li class="fragment">OpenAPI-generated client убирает ручной маппинг DTO</li>
+                    <li class="fragment">Ролевая middleware цепочка сохраняет роутеры чистыми</li>
+                </ul>
+                <h3>Roadmap:</h3>
+                <ol>
+                    <li class="fragment"><strong>Ближайшее:</strong> Экраны старшего вожатого (управление отрядами, логи, заявки)</li>
+                    <li class="fragment"><strong>Краткосрочное:</strong> Панель статистики директора, WebSocket для уведомлений</li>
+                    <li class="fragment"><strong>Среднесрочное:</strong> Карта с живыми локациями, система чата</li>
+                    <li class="fragment"><strong>Долгосрочное:</strong> Push-уведомления (FCM), очередь офлайн-синхронизации, мульти-лагерей</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Presentation logic
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        // DOM elements
+        const progressBar = document.querySelector('.progress-bar');
+        const slideNumberEl = document.getElementById('slideNumber');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const speakerNotesEl = document.getElementById('speakerNotes');
+        const notesContentEl = document.getElementById('notesContent');
+        const toggleNotesBtn = document.getElementById('toggleNotes');
+
+        // Speaker notes for each slide (simplified)
+        const speakerNotes = [
+            "Докладчик представляет проект и команду",
+            "Объясняет проблему ручного управления в лагерях",
+            "Представляет общее решение - full-stack приложение",
+            "Описание архитектуры системы на высоком уровне",
+            "Детали технологического стека использованного в проекте",
+            "Объяснение RESTful API архитектуры и эндпоинтов",
+            "Презентация структуры базы данных и связей между сущностями",
+            "Демонстрация потока аутентификации и работы JWT",
+            "Объяснение ролевой модели доступа в системе",
+            "Описание архитектуры Android приложения и слоев",
+            "Детали реализации управления отрядом и детьми",
+            "Объяснение работы журнала и системы посещаемости",
+            "Демонстрация системы уведомлений и их типов",
+            "Обзор функционала управления профилем пользователя",
+            "Статус карты и планы на будущие функции",
+            "Обзор качества кода и практик разработки",
+            "Сравнение реализованных функций с исходными требованиями",
+            "Итоги проекта и дорожная карта будущего развития"
+        ];
+
+        // Initialize presentation
+        function initPresentation() {
+            showSlide(0);
+            updateProgress();
+            updateSlideNumber();
+            updateSpeakerNotes();
+
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousSlide);
+            nextBtn.addEventListener('click', showNextSlide);
+            themeToggleBtn.addEventListener('click', toggleTheme);
+            toggleNotesBtn.addEventListener('click', toggleSpeakerNotes);
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft' || e.key === 'h') {
+                    showPreviousSlide();
+                } else if (e.key === 'ArrowRight' || e.key === 'l' || e.key === ' ') {
+                    showNextSlide();
+                } else if (e.key === 'n') {
+                    toggleSpeakerNotes();
+                } else if (e.key === 't') {
+                    toggleTheme();
+                }
+            });
+
+            // Touch support for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            document.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+
+            document.addEventListener('touchend', function(e) {
+                touchEndX = e.changedTouches[0].screenX;
+                handleGesture();
+            }, false);
+
+            function handleGesture() {
+                if (touchStartX - touchEndX > 50) {
+                    showNextSlide();
+                } else if (touchEndX - touchStartX > 50) {
+                    showPreviousSlide();
+                }
+            }
+        }
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => {
+                slide.style.display = 'none';
+                // Reset fragments
+                const fragments = slide.querySelectorAll('.fragment');
+                fragments.forEach((fragment, i) => {
+                    if (i === 0) {
+                        fragment.classList.add('visible', 'current-visible');
+                    } else {
+                        fragment.classList.remove('visible', 'current-visible');
+                    }
+                });
+            });
+
+            // Show current slide
+            if (slides[index]) {
+                slides[index].style.display = 'flex';
+                // Show first fragment by default
+                const firstFragment = slides[index].querySelector('.fragment');
+                if (firstFragment) {
+                    firstFragment.classList.add('visible', 'current-visible');
+                }
+            }
+
+            currentSlide = index;
+            updateProgress();
+            updateSlideNumber();
+            updateSpeakerNotes();
+        }
+
+        function showPreviousSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        function showNextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function updateSlideNumber() {
+            slideNumberEl.textContent = `${currentSlide + 1}/${totalSlides}`;
+        }
+
+        function updateSpeakerNotes() {
+            if (speakerNotes[currentSlide]) {
+                notesContentEl.textContent = speakerNotes[currentSlide];
+            } else {
+                notesContentEl.textContent = 'Примечания недоступны для этого слайда';
+            }
+        }
+
+        function toggleSpeakerNotes() {
+            if (speakerNotesEl.style.display === 'none' || speakerNotesEl.style.display === '') {
+                speakerNotesEl.style.display = 'block';
+            } else {
+                speakerNotesEl.style.display = 'none';
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            // Update theme toggle button text
+            const isDark = document.body.classList.contains('dark-theme');
+            themeToggleBtn.textContent = isDark ? 'Светлая' : 'Темная';
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initPresentation();
+            // Initialize mermaid
+            mermaid.initialize({ startOnLoad: true, theme: 'base' });
+        });
+    </script>
+</body>
+</html>
